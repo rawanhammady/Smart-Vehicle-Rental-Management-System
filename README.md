@@ -14,7 +14,7 @@ A desktop **Vehicle Rental & Fleet Management System** built with **Java, JavaFX
    ```bash
    mvn clean javafx:run
    ```
-4. **Admin Access Code / Password:** `admin123` (placeholder demo password provided solely for testing the admin view)
+4. **Admin Access Code / Password:** `admin123` (placeholder demo password provided for testing the admin view)
 
 ## System Architecture & UML Diagram
 
