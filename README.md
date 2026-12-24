@@ -6,9 +6,7 @@ A desktop **Vehicle Rental & Fleet Management System** built with **Java, JavaFX
 * **Language:** Java
 * **UI Framework:** JavaFX & SceneBuilder (`.fxml`)
 * **Build & Dependency Management:** Apache Maven (`pom.xml`)
-
-# How to Run
-1. Run the Main.java file in VS Code
+* Run the Main.java file in VS Code
 
 ## System Architecture & UML Diagram
 
