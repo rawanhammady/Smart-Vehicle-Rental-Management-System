@@ -1,0 +1,7 @@
+ABC123,cairo,true
+EFG456,giza,false
+HIJ789,alexandria,true
+RRR123,cairo,false
+MMM123,cairo,true
+TTT111,giza,false
+CAR435,cairo,false

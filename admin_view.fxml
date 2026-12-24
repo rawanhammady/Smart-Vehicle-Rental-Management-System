@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="450.0" prefWidth="600.0" spacing="15.0" style="-fx-padding: 20;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="AdminController">
+   <children>
+      <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Admin View" textAlignment="CENTER" />
+      
+      <!-- actions -->
+      <HBox spacing="10.0">
+         <children>
+            <Button mnemonicParsing="false" onAction="#handleShowEmployeeForm" text="Add Employee" />
+            <Button mnemonicParsing="false" onAction="#handleShowVehicleForm" text="Add Vehicle" />
+            <Button mnemonicParsing="false" onAction="#handleBackToMain" text="Return" />
+         </children>
+      </HBox>
+
+      <!-- add emmployee -->
+      <VBox fx:id="addEmployeeForm" spacing="8.0" visible="false">
+         <children>
+            <Label style="-fx-font-size: 14px; -fx-font-weight: bold;" text="Employee Name:" />
+            <TextField fx:id="empNameField" promptText="Enter employee full name (e.g. Rawan Ali)" />
+            <Button mnemonicParsing="false" onAction="#handleSubmitEmployee" text="Submit Employee" />
+         </children>
+      </VBox>
+
+      <!-- add vehicle-->
+      <VBox fx:id="addVehicleForm" spacing="8.0" visible="false">
+         <children>
+            <Label style="-fx-font-size: 14px; -fx-font-weight: bold;" text="Vehicle License:" />
+            <TextField fx:id="vehicleIdField" promptText="Enter Vehicle ID (e.g. CAR101)" />
+
+            <Label style="-fx-font-size: 14px; -fx-font-weight: bold;" text="Select Branch Location:" />
+            <ComboBox fx:id="branchField" prefWidth="200.0" promptText="Select Branch..." />
+
+            <Label style="-fx-font-size: 14px; -fx-font-weight: bold;" text="Select Vehicle Type:" />
+            <ComboBox fx:id="vehicleTypeField" prefWidth="200.0" promptText="Select Vehicle Type..." />
+
+            <Button mnemonicParsing="false" onAction="#handleSubmitVehicle" text="Submit Vehicle" />
+         </children>
+      </VBox>
+   </children>
+</VBox>

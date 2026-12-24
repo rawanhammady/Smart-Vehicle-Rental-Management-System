@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="700.0" spacing="15.0" style="-fx-padding: 20;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="EmployeeController">
+   <children>
+      <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Employee Dashboard" textAlignment="CENTER" />
+      <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+         <children>
+            <Button mnemonicParsing="false" onAction="#handleShowRegisterCustomer" text="Register Customer" />
+            <Button mnemonicParsing="false" onAction="#handleShowReturnVehicle" text="Return Vehicle" />
+            <Button mnemonicParsing="false" onAction="#handleShowRentVehicle" text="Rent Vehicle" />
+            <Button mnemonicParsing="false" onAction="#handleShowSearchCustomer" text="Search Customer" />
+         </children>
+      </HBox>
+      
+      <!-- actions -->
+      <HBox spacing="10.0">
+         <children>
+            <Button mnemonicParsing="false" onAction="#handleShowSearchVehicle" text="Search Vehicle" />
+            <Button mnemonicParsing="false" onAction="#handleShowServiceCenter" text="Service Center" />
+            <Button mnemonicParsing="false" onAction="#handleShowAvailableVehicles" text="Show Available Vehicles" />
+            <Button mnemonicParsing="false" onAction="#handleBackToMain" text="Return " />
+         </children>
+      </HBox>
+
+      <!-- register customer -->
+      <VBox fx:id="registerCustomerForm" spacing="8.0" visible="false">
+         <children>
+            <Label style="-fx-font-size: 14px; -fx-font-weight: bold;" text="Register New Customer" />
+            <Label text="Customer Number:" />
+            <TextField fx:id="custIdField" promptText="Enter Customer Number (e.g. 12345)" />
+            <Label text="Customer Name:" />
+            <TextField fx:id="custNameField" promptText="Enter Customer Full Name" />
+            <Button mnemonicParsing="false" onAction="#handleSubmitRegisterCustomer" text="Register Customer" />
+         </children>
+      </VBox>
+
+      <!-- rent -->
+    <VBox fx:id="rentVehicleForm" managed="false" spacing="8.0" visible="false">
+        <children>
+            <Label style="-fx-font-size: 14px; -fx-font-weight: bold;" text="Rent Vehicle" />
+            
+            <Label text="Select Vehicle:" />
+            <ComboBox fx:id="rentVehicleCombo" prefWidth="300.0" promptText="Select Available Vehicle..." />
+
+            <Label text="Customer Number:" />
+            <TextField fx:id="rentCustIdField" promptText="Enter Customer Number" />
+
+            <Label text="Insurance Package:" />
+            <ComboBox fx:id="insurancePackageComboBox" promptText="Select Insurance" />
+
+            <!-- Single Rental Date Input -->
+            <Label text="Rental Date:" />
+            <TextField fx:id="rentDateField" promptText="(e.g. 01-08-2026)" />
+
+            <Label text="Number of Days:" />
+            <TextField fx:id="rentDaysField" promptText="(e.g. 3)" />
+
+            <Button mnemonicParsing="false" onAction="#handleSubmitRentVehicle" text="Process Rental &amp; Calculate Price" />
+        </children>
+    </VBox>
+
+        <!-- return -->
+        <VBox fx:id="returnVehicleForm" managed="false" spacing="8.0" visible="false">
+        <children>
+            <Label style="-fx-font-size: 14px; -fx-font-weight: bold;" text="Return Rented Vehicle" />
+            
+            <Label text="Select Rented Vehicle:" />
+            <ComboBox fx:id="returnVehicleCombo" prefWidth="300.0" promptText="Select Rented Vehicle..." />
+
+            <Label text="Customer Number:" />
+            <TextField fx:id="returnCustIdField" promptText="Enter Customer Number Returning the Vehicle" />
+
+            <Button mnemonicParsing="false" onAction="#handleSubmitReturnVehicle" text="Process Return" />
+        </children>
+        </VBox>
+
+      <!-- search customer -->
+      <VBox fx:id="searchCustomerForm" spacing="8.0" visible="false">
+         <children>
+            <Label style="-fx-font-size: 14px; -fx-font-weight: bold;" text="Search Customer" />
+            <HBox spacing="10.0">
+               <children>
+                  <TextField fx:id="searchCustQueryField" prefWidth="300.0" promptText="Enter Customer Number or Name..." />
+                  <Button mnemonicParsing="false" onAction="#handleExecuteSearchCustomer" text="Search" />
+               </children>
+            </HBox>
+            <ListView fx:id="searchCustResultList" prefHeight="200.0" prefWidth="600.0" />
+         </children>
+      </VBox>
+
+      <!-- search vehicle -->
+      <VBox fx:id="searchVehicleForm" spacing="8.0" visible="false">
+         <children>
+            <Label style="-fx-font-size: 14px; -fx-font-weight: bold;" text="Search Vehicle" />
+            <HBox spacing="10.0">
+               <children>
+                  <TextField fx:id="searchVehicleQueryField" prefWidth="300.0" promptText="Enter Vehicle License or Type..." />
+                  <Button mnemonicParsing="false" onAction="#handleExecuteSearchVehicle" text="Search" />
+               </children>
+            </HBox>
+            <ListView fx:id="searchVehicleResultList" prefHeight="200.0" prefWidth="600.0" />
+         </children>
+      </VBox>
+
+      <!-- show vehicles -->
+      <VBox fx:id="availableVehiclesForm" spacing="8.0" visible="false">
+         <children>
+            <Label style="-fx-font-size: 14px; -fx-font-weight: bold;" text="View Branch Vehicles" />
+            <HBox spacing="10.0">
+               <children>
+                  <ComboBox fx:id="branchSelectCombo" prefWidth="200.0" promptText="Select Branch..." />
+                  <Button mnemonicParsing="false" onAction="#handleSearchAvailableVehicles" text="Search" />
+               </children>
+            </HBox>
+            <ListView fx:id="availableVehiclesList" prefHeight="200.0" prefWidth="600.0" />
+         </children>
+      </VBox>
+
+      <!-- service center -->
+      <VBox fx:id="serviceCenterForm" spacing="12.0" visible="false">
+         <children>
+            <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Service Center" />
+            
+            <HBox spacing="10.0">
+               <children>
+                  <Button mnemonicParsing="false" onAction="#handleShowAddMaintenanceSubForm" text="Add Maintenance Record" />
+                  <Button mnemonicParsing="false" onAction="#handleShowViewMaintenanceSubForm" text="Show Maintenance Records" />
+               </children>
+            </HBox>
+
+            <!-- add maintenance record -->
+            <VBox fx:id="addMaintenanceSubForm" spacing="8.0" visible="false">
+               <children>
+                  <Label style="-fx-font-weight: bold;" text="Add Maintenance Record" />
+                  <Label text="Vehicle License ID:" />
+                  <TextField fx:id="maintVehicleIdField" promptText="Enter Vehicle ID (e.g. ABC123)" />
+                  <Label text="Maintenance Date:" />
+                  <TextField fx:id="maintDateField" promptText="Enter Date (e.g. 01-08-2026)" />
+                  <Label text="Maintenance Type:" />
+                  <TextField fx:id="maintTypeField" promptText="Enter Type (e.g. Oil Change)" />
+                  <Button mnemonicParsing="false" onAction="#handleSubmitMaintenanceRecord" text="Submit Record" />
+               </children>
+            </VBox>
+
+            <!-- show maintenance records -->
+            <VBox fx:id="viewMaintenanceSubForm" spacing="8.0" visible="false">
+               <children>
+                  <Label style="-fx-font-weight: bold;" text="View Maintenance Records" />
+                  <HBox spacing="10.0">
+                     <children>
+                        <TextField fx:id="viewMaintVehicleIdField" prefWidth="250.0" promptText="Enter Vehicle License..." />
+                        <Button mnemonicParsing="false" onAction="#handleExecuteShowMaintenance" text="Search" />
+                     </children>
+                  </HBox>
+                  <ListView fx:id="maintenanceRecordsList" prefHeight="150.0" prefWidth="600.0" />
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+
+   </children>
+</VBox>
