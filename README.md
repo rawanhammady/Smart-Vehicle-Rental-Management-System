@@ -6,7 +6,15 @@ A desktop **Vehicle Rental & Fleet Management System** built with **Java, JavaFX
 * **Language:** Java
 * **UI Framework:** JavaFX & SceneBuilder (`.fxml`)
 * **Build & Dependency Management:** Apache Maven (`pom.xml`)
-* Run the Main.java file in VS Code
+
+## How to Run
+1. Make sure **Java (JDK 17+)** and **Apache Maven** are installed.
+2. Open the project folder in **VS Code** (or your preferred IDE) and ensure all files and folders remain in the same root directory.
+3. Run the `Main.java` file (or launch via Maven in the terminal):
+   ```bash
+   mvn clean javafx:run
+   ```
+4. **Admin Access Code / Password:** `admin123` (placeholder demo password provided solely for testing the admin view)
 
 ## System Architecture & UML Diagram
 
